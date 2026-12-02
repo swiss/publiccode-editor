@@ -121,6 +121,32 @@ If you change a file in a way that should always win over upstream (for example 
 add it to `KEEP_OURS` in [`scripts/sync-upstream.sh`](scripts/sync-upstream.sh). Everything else is
 merged normally, so keep the fork's changes to upstream files as small as possible to reduce conflicts.
 
+
+#### Embedded editor (OSS catalog)
+
+`npm run build` also creates `dist/embed.js`. The [OSS catalog](https://github.com/swiss/oss-catalog) loads this file to show the editor on its `/{lang}/editor` page. To test it locally:
+
+1. In this repository, build and serve `dist/`:
+
+   ```console
+   npm run build
+   npx http-server dist -p 8080 --cors -c-1
+   ```
+
+   Keep it running. `--cors` lets the catalog load the editor from another port, and `-c-1` turns off caching so a rebuild is picked up.
+
+2. In a second terminal, in the OSS catalog repository, start the catalog and point it to the editor:
+
+   ```console
+   PUBLIC_EDITOR_URL=http://localhost:8080 pnpm scope:client dev
+   ```
+
+3. Open [`http://localhost:4321/de/editor`](http://localhost:4321/de/editor).
+
+After a change in the editor, run `npm run build` again and reload the page with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. The server from step 1 can keep running.
+
+---
+
 Below is the original README for the Italian version.
 
 ---
