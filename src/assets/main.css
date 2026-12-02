@@ -1612,6 +1612,8 @@ OVERRIDE
 /* the YAML preview grows with its content instead of scrolling inside the window height */
 .editor--embedded .content__sidebar {
   height: auto;
+  /* keeps the dark preview at least window-tall when the YAML is short or empty */
+  min-height: 100vh;
 }
 
 .editor--embedded .preview,
