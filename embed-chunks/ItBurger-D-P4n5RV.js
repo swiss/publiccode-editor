@@ -1,0 +1,12 @@
+import { o as e, t } from "./react-DmG7k_Pc.js";
+//#region node_modules/design-react-kit/dist/Icon/assets/ItBurger.js
+var n = /* @__PURE__ */ e(t(), 1), r = ({ title: e, titleId: t, ...r }) => n.createElement("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 24 24",
+	xmlSpace: "preserve",
+	enableBackground: "new 0 0 24 24",
+	"aria-labelledby": t,
+	...r
+}, e ? n.createElement("title", { id: t }, e) : null, n.createElement("path", { d: "M22 5v1H2V5h20zM2 12.5h20v-1H2v1zM2 19h20v-1H2v1z" }));
+//#endregion
+export { r as component };

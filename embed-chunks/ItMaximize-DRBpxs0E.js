@@ -1,0 +1,12 @@
+import { o as e, t } from "./react-DmG7k_Pc.js";
+//#region node_modules/design-react-kit/dist/Icon/assets/ItMaximize.js
+var n = /* @__PURE__ */ e(t(), 1), r = ({ title: e, titleId: t, ...r }) => n.createElement("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 24 24",
+	xmlSpace: "preserve",
+	enableBackground: "new 0 0 24 24",
+	"aria-labelledby": t,
+	...r
+}, e ? n.createElement("title", { id: t }, e) : null, n.createElement("path", { d: "m4.7 4 6.7 6.6-.7.7L4 4.7v3.8H3V3h5.5v1zM20 19.3l-6.6-6.7-.7.7 6.6 6.7h-3.8v1H21v-5.5h-1zM15.5 3v1h3.8l-6.6 6.6.7.7L20 4.7v3.8h1V3zM10.6 12.6 4 19.3v-3.8H3V21h5.5v-1H4.7l6.7-6.7z" }));
+//#endregion
+export { r as component };
