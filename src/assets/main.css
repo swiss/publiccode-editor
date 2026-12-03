@@ -1612,6 +1612,7 @@ OVERRIDE
 /* the YAML preview grows with its content instead of scrolling inside the window height */
 .editor--embedded .content__sidebar {
   height: auto;
+  min-height: 80vh;
 }
 
 .editor--embedded .preview,
