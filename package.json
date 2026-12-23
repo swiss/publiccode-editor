@@ -25,7 +25,11 @@
     "gdeploy": "gh-pages -u 'Deploy Bot <no-reply@puzzle.ch>' -d dist",
     "deploy": "gh-pages -u 'Deploy Bot <no-reply@teamdigitale.governo.it>' -d dist",
     "postinstall": "npm run build:organisations",
-    "_postinstall": "patch-package"
+    "_postinstall": "patch-package",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:typecheck": "tsc -p tsconfig.e2e.json",
+    "e2e:fixtures": "tsx scripts/fetchFixtures.ts"
   },
   "keywords": [
     "publiccode",
@@ -46,7 +50,11 @@
     },
     "transform": {
       "^.+\\.(t|j)sx?$": "@swc/jest"
-    }
+    },
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/e2e/"
+    ]
   },
   "dependencies": {
     "@uiw/react-md-editor": "^4.1.1",
@@ -79,7 +87,7 @@
   "devDependencies": {
     "@eslint/js": "^9.13.0",
     "@peterek/vite-plugin-favicons": "^2.1.0",
-    "esbuild": "^0.28.1",
+    "@playwright/test": "^1.65.1",
     "@swc/core": "^1.3.66",
     "@swc/jest": "^0.2.26",
     "@testing-library/jest-dom": "^5.16.5",
@@ -96,6 +104,7 @@
     "@typescript-eslint/eslint-plugin": "^8.11.0",
     "@typescript-eslint/parser": "^8.11.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.1",
     "eslint": "^9.13.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
@@ -114,6 +123,6 @@
     "tsx": "^4.19.3",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.11.0",
-    "vite": "^8.1.0"
+    "vite": "^8.4.0"
   }
 }
