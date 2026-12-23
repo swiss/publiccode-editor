@@ -20,6 +20,7 @@ const EditorToolbar = (props: Props): JSX.Element => {
           color="danger"
           outline
           className="content__toolbar-reset-button"
+          data-testid="toolbar-reset"
         >
           {t("editor.form.reset.button")}
         </Button>
@@ -28,6 +29,7 @@ const EditorToolbar = (props: Props): JSX.Element => {
           disabled={!props.languages || props.languages.length === 0}
           onClick={props.trigger}
           className="content__toolbar-primary-button fw-normal"
+          data-testid="toolbar-submit"
         >
           {props.yamlLoaded
             ? t("editor.form.validate.button")

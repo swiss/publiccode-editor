@@ -132,7 +132,7 @@ function DependencyList({ type }: { type: DependencyType }): JSX.Element {
             </thead>
             <tbody>
               {fields.map(({ id }, index) => (
-                <tr key={id}>
+                <tr key={id} data-testid={`depends-on-${type}-item-${index}`}>
                   <th scope="row">{index + 1}</th>
                   {stringFields.map((subfield) => {
                     const inputName =
@@ -186,6 +186,7 @@ function DependencyList({ type }: { type: DependencyType }): JSX.Element {
                       color="link"
                       icon
                       onClick={() => removeDependency(index)}
+                      testId={`depends-on-${type}-remove-${index}`}
                       size="xs"
                       type="button"
                     >
@@ -202,6 +203,7 @@ function DependencyList({ type }: { type: DependencyType }): JSX.Element {
           color="secondary"
           outline={true}
           innerRef={addButtonRef}
+          testId={`depends-on-${type}-add`}
           onClick={() =>
             append(
               { ...defaultDependency },

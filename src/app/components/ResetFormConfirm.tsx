@@ -28,6 +28,7 @@ export const ResetFormConfirm = (props: Props): JSX.Element => {
           icon={false}
           tag="button"
           onClick={props.toggle}
+          data-testid="reset-confirm-cancel"
         >
           {t("editor.cancel")}
         </Button>
@@ -36,6 +37,7 @@ export const ResetFormConfirm = (props: Props): JSX.Element => {
           icon={false}
           tag="button"
           onClick={props.submit}
+          data-testid="reset-confirm-submit"
         >
           {t("editor.form.overwrite")}
         </Button>

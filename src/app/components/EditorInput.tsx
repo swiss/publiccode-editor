@@ -47,7 +47,7 @@ export default function EditorInput<
   const Tag = textarea ? TextArea : Input;
 
   return (
-    <div>
+    <div data-testid={`field-error-${fieldName}`}>
       <div className="position-relative mb-2">
         <label className="description-label active" htmlFor={name}>
           {`${label}${required ? " *" : ""}${

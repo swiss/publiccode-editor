@@ -39,14 +39,23 @@ npx jest -t "test name"                       # run a single test by name
   e.g. `npx jest src/app/publiccode-adapter.spec.ts` or `npx jest -t "test name"`.
 - Jest is configured inline in `package.json` (uses `@swc/jest` for ts/tsx transform;
   CSS/image imports and `worker-loader!` imports are mocked via `src/__mocks__/`).
-- `src/generated/` (licenses.json, providers-oembed.json) is gitignored and produced by
-  `scripts/genLicenseList.ts` / `scripts/getProvidersOembed.ts` — if these are missing,
-  imports of them will fail; run the corresponding `build:*` script.
+- `src/generated/licenses.json` is gitignored: `prebuild` regenerates it from `spdx.org`
+  on every build (`scripts/genLicenseList.ts`); before the first `npm run dev`, run
+  `npm run build:licenses`. `src/generated/providers-oembed.json` is committed and
+  not touched by the build; refresh it by hand with `npm run build:providers-oembed`
+  (`scripts/getProvidersOembed.ts`). If either is missing, imports of it will fail.
+- `e2e/fixtures/` holds the NoNetwork test fixtures of `publiccode-parser-go`, vendored
+  and committed, pinned to the parser version in `src/wasm/go.mod`. Never edit them by
+  hand: regenerate with `npm run e2e:fixtures` (`scripts/fetchFixtures.ts`).
+  `scripts/fixtures-source.spec.ts` fails while `e2e/fixtures/SOURCE.json` and `go.mod`
+  disagree, so a parser bump must refresh them (procedure in `CONTRIBUTING.md`).
 - Config comes from Vite env vars (`.env`, see `.env-example`), all read once and
   re-exported from `src/app/contents/constants.ts` — don't sprinkle `import.meta.env`
   through the app, add to that module. Notable ones: `VITE_DEFAULT_COUNTRY_SECTIONS`
   (`none`/`all`/`italy`), `VITE_DEFAULT_COUNTRY`, `VITE_FALLBACK_LANGUAGE` (default `en`),
-  `VITE_VALIDATOR_URL`/`VITE_VALIDATOR_REMOTE_URL`, `VITE_REPOSITORY`, `VITE_ELASTIC_URL`.
+  `VITE_VALIDATOR_URL`/`VITE_VALIDATOR_REMOTE_URL`, `VITE_ELASTIC_URL`,
+  `VITE_REPOSITORY` (header "Source code" link) and `VITE_SAMPLE_YAML_URL` (placeholder
+  of the import-from-URL field); both default to the italia/publiccode-editor repo.
 - `patches/` holds a patch-package patch (js-yaml) applied automatically on install via
   the `_postinstall` script; the Go WASM side is a separate module wired through the
   root `go.work` (`use ./src/wasm`).
@@ -123,9 +132,11 @@ mirrored in `validator.ts`'s JS-side typing/parsing.
 
 ## CI
 
-`.github/workflows/test.yml` runs on every push/PR: `npm ci` → `npm run build` →
-`npm run lint` → `npm run test`, on Node 24 + Go 1.25.0.
+`.github/workflows/test.yml` runs `npm ci` → `npm run build` → `npm run lint` →
+`npm run test` → `npm run e2e`, on Node 24 + Go 1.25.0.
 `.github/workflows/publiccode-validation.yml` validates this repo's own `publiccode.yml`.
+Both run on pull requests, on pushes to `main`, and by hand (`workflow_dispatch`); a push
+to a PR branch triggers them only once, via `pull_request`.
 `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on push to
 `main` — this is a rolling deploy, unrelated to releases.
 
@@ -155,3 +166,23 @@ Two couplings are easy to break by accident:
 Version numbers come from Conventional Commits, so commit messages are load-bearing:
 `feat:` → minor, `fix:` → patch, `!`/`BREAKING CHANGE` → major, everything else no bump
 and no changelog entry.
+
+## Skills
+
+Agent-agnostic skills (open Agent Skills format: one `SKILL.md` per folder) live in
+`.agents/skills/` and are committed; this is the only copy. `.claude/skills` is a
+committed symlink to `../.agents/skills` (the rest of `.claude/` stays gitignored), so
+add or edit skills only under `.agents/skills/`, never in `.claude/`. Codex and OpenCode
+read `.agents/skills` natively.
+
+- `plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
+  with the standard delivery workflow (assign, linked branch, optional worktree, commit,
+  PR titled as the issue, developer review, squash merge, branch/worktree cleanup).
+- `run-publiccode-editor` — builds, runs and drives the editor headlessly through
+  `driver.mjs` (a Playwright Chromium wrapper): fill the form, import/validate a
+  `publiccode.yml`, take screenshots, run the unit/e2e tests.
+- `merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
+  npm deps, GitHub Actions, Go modules of the WASM validator): rebase, build, test,
+  squash merge, branch cleanup.
+- `merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
+  a time, waiting for CI.
