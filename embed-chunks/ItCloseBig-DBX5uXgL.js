@@ -1,0 +1,11 @@
+import { o as e, t } from "./react-BB4v2Zyx.js";
+// node_modules/design-react-kit/dist/Icon/assets/ItCloseBig.js
+var n = /* @__PURE__ */ e(t(), 1), r = ({ title: e, titleId: t, ...r }) => n.createElement("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 24 24",
+	xmlSpace: "preserve",
+	enableBackground: "new 0 0 24 24",
+	"aria-labelledby": t,
+	...r
+}, e ? n.createElement("title", { id: t }, e) : null, n.createElement("path", { d: "m12.7 12 6.7 6.6-.8.8-6.6-6.7-6.6 6.7-.8-.8 6.7-6.6-6.7-6.6.8-.8 6.6 6.7 6.6-6.7.8.8-6.7 6.6z" }));
+export { r as component };
