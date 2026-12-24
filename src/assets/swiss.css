@@ -1,0 +1,5 @@
+/* bootstrap-switzerland inputs are boxed, not underlined: restore the padding main.css removes */
+.editor-section input.form-control {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
