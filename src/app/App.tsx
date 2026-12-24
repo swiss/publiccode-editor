@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import "react-widgets/styles.css";
 import "../assets/main.css";
+import "../assets/swiss.css";
 import Editor from "./components/Editor";
 import Head from "./components/Head";
 import Layout from "./components/Layout";
